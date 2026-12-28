@@ -18,6 +18,8 @@ export type Project = {
   short?: string;
   state: string;
   photo: PhotoName;
+  /** Object position on cards, when the middle would cut the building */
+  cardPosition?: string;
   hero?: PhotoName;
   alt: string;
   /** One or two sentences for cards */
@@ -52,8 +54,8 @@ export const projects: readonly Project[] = [
     facts: [{ label: "Area", value: "380 m²" }, { label: "Built", value: "2022" }, { label: "Cooling", value: "Passive only" }],
     intro: "The plot came with a grown ipê in the wrong place: exactly where a house would normally stand. We moved the house. The plan bends around the root zone, and the living room looks straight at the trunk.",
     climate: "São Paulo sits high and mild, but a summer afternoon can still bake a room with a west window. Rain arrives hard and late in the day.",
-    shade: "The roof reaches 3.2 metres past the glass on the garden side. In summer it keeps direct sun off the sliding doors all day. In June the low sun slips underneath and warms the concrete floor.",
-    section: { city: "sao-paulo", facade: "north", roof: 3.2, wall: 2.9, note: "The garden side faces north, where the winter sun stands." },
+    shade: "The roof reaches 2.4 metres past the glass on the garden side. In summer it keeps direct sun off the sliding doors all day. In June the low sun slips underneath and warms the concrete floor.",
+    section: { city: "sao-paulo", facade: "north", roof: 2.4, wall: 2.9, note: "The garden side faces north, where the winter sun stands." },
     materials: [
       { name: "Board-marked concrete", why: "Heavy enough to stay cool until evening. The boards were reused for the garden fence." },
       { name: "Freijó joinery", why: "A light Brazilian timber for doors and shelves, kept dry by the roof." },
@@ -108,10 +110,11 @@ export const projects: readonly Project[] = [
     short: "Vila Madalena, SP",
     state: "São Paulo",
     photo: "cobogo",
+    cardPosition: "50% 14%",
     hero: "hero-cobogo",
     alt: "Apartment building with white cobogó screens and planted balconies between street trees",
     line: "Twelve flats behind two white cobogó towers, with balconies deep enough to eat dinner on.",
-    facts: [{ label: "Homes", value: "12" }, { label: "Built", value: "2021" }, { label: "Cooling", value: "Screens, no ducts" }],
+    facts: [{ label: "Homes", value: "12" }, { label: "Built", value: "2021" }, { label: "Cooling", value: "Screens" }],
     intro: "The street front faces west, the hardest side of any building in São Paulo. Instead of dark glass we built two towers of cobogó blocks and put stairs, laundries and bathrooms behind them.",
     climate: "A west front gets the low afternoon sun when the day is already warm. A roof edge cannot stop that sun. A screen can.",
     shade: "The blocks are cast 12 centimetres deep, so late sun lands inside the block and not on the wall behind. Air still passes, and the laundry dries. Planted balconies shade the glass between the towers.",

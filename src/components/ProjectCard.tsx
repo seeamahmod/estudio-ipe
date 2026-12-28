@@ -7,8 +7,8 @@ type Props = { project: Project; sizes: string; className?: string; heading?: "h
 
 export const ProjectCard = ({ project: p, sizes, className = "", heading: Heading = "h2" }: Props) => (
   <article className={`group relative flex flex-col gap-5 ${className}`}>
-    <div className="relative h-[300px] overflow-hidden rounded-card bg-paper md:h-[400px] lg:h-[480px]">
-      <Photo name={p.photo} alt={p.alt} sizes={sizes} className="transition-transform duration-1000 ease-out-soft group-hover:scale-[1.03]" />
+    <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-paper lg:aspect-auto lg:h-[380px] desk:h-[480px]">
+      <Photo name={p.photo} alt={p.alt} position={p.cardPosition} sizes={sizes} className="transition-transform duration-1000 ease-out-soft group-hover:scale-[1.03]" />
       <span className="absolute top-4 left-4">
         <Tag tone="bg-white">
           {p.kind} · {p.year}

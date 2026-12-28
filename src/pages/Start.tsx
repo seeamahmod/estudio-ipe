@@ -108,7 +108,7 @@ export function StartPage() {
                   <p className="t-small text-stone">
                     Step {step + 1} of {steps.length}
                   </p>
-                  <h2 ref={title} tabIndex={-1} className="t-h3 outline-none">
+                  <h2 ref={title} tabIndex={-1} className="t-h3 scroll-mt-32 outline-none">
                     {steps[step].title}
                   </h2>
                   <p className="text-stone">{steps[step].text}</p>

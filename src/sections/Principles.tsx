@@ -45,7 +45,7 @@ function Principle({ index }: { index: number }) {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         seen.disconnect();
-        play = acts[act](disc.current!).delay(0.5 + index * 0.55);
+        play = acts[act](disc.current!).delay(0.15 + index * 0.25);
       },
       { threshold: 1, rootMargin: "0px 0px -12% 0px" },
     );

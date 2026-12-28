@@ -7,12 +7,14 @@ type Props = {
   /** Tailwind classes, for example the object position of this frame */
   className?: string;
   priority?: boolean;
+  /** Object position for this frame only */
+  position?: string;
   /** Another crop of the same subject for screens below 768px */
   small?: PhotoName;
 };
 
 /** Fills its parent. The parent sets the size, radius and overflow. */
-export function Photo({ name, alt, sizes, className = "", priority = false, small }: Props) {
+export function Photo({ name, alt, sizes, className = "", priority = false, position = focus[name], small }: Props) {
   const p = photo(name);
   const img = (
     <img
@@ -25,7 +27,7 @@ export function Photo({ name, alt, sizes, className = "", priority = false, smal
       loading={priority ? "eager" : "lazy"}
       decoding={priority ? "auto" : "async"}
       fetchPriority={priority ? "high" : undefined}
-      style={focus[name] ? { objectPosition: focus[name] } : undefined}
+      style={position ? { objectPosition: position } : undefined}
       className={`absolute inset-0 size-full object-cover ${className}`}
     />
   );

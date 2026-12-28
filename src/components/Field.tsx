@@ -84,7 +84,7 @@ export function Choices({ label, name, value, onChange, options, error, classNam
 
 /** The answer after a form. Every form here is a demo, and this says so. */
 export const FormResult = ({ title, children, onReset, resetLabel }: { title: string; children: ReactNode; onReset: () => void; resetLabel: string }) => (
-  <div role="status" tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })} className="flex flex-col items-start gap-4 outline-none">
+  <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="flex scroll-mt-28 flex-col items-start gap-4 outline-none">
     <span className="grid size-12 place-items-center rounded-full bg-sun text-ink">
       <CheckIcon size={20} />
     </span>

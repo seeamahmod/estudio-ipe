@@ -56,7 +56,7 @@ function NoonShade({ project: p }: { project: Project }) {
             const result = !faced ? "The sun stands behind the house" : shade >= wall ? "The whole wall is in shade" : `${shade.toFixed(1)} m of ${wall.toFixed(1)} m in shade`;
             return (
               <li key={d.id} className="flex flex-col gap-4 rounded-card bg-white p-5 lg:p-6">
-                <NoonDrawing lat={city.lat} sun={d.sun} facade={facade} roof={roof} wall={wall} label={`${d.name}: ${result}`} />
+                <NoonDrawing lat={city.lat} sun={d.sun} facade={facade} roof={roof} wall={wall} small label={`${d.name}: ${result}`} />
                 <div>
                   <h3 className="t-h5">{d.name}</h3>
                   <p className="text-stone">

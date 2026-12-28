@@ -32,7 +32,7 @@ export function ServicePage() {
               </ButtonLink>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-item lg:aspect-[600/560]">
-              <Photo name={s.photo} alt={s.alt} priority sizes="(width >= 1366px) 760px, (width >= 1024px) 56vw, 92vw" />
+              <Photo name={s.photo} alt={s.alt} priority sizes="(width >= 1366px) 800px, (width >= 1024px) 66vw, 92vw" />
             </div>
           </div>
         </div>
@@ -99,7 +99,7 @@ export function ServicePage() {
               </div>
               <h3 className="t-h4">
                 <Link to={projectPath(project)} className="after:absolute after:inset-0">
-                  {project.name}, {project.place.split(",")[0]}
+                  {project.name}
                 </Link>
               </h3>
               <p className="text-stone">{project.line}</p>
