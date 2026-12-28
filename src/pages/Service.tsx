@@ -95,7 +95,7 @@ export function ServicePage() {
             <h2 className="t-h3">See it built</h2>
             <article className="group relative flex flex-col gap-4">
               <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-paper">
-                <Photo name={project.photo} alt={project.alt} sizes="(width >= 1366px) 680px, (width >= 1024px) 50vw, 94vw" />
+                <Photo name={project.photo} alt={project.alt} position={project.cardPosition} sizes="(width >= 1366px) 680px, (width >= 1024px) 50vw, 94vw" />
               </div>
               <h3 className="t-h4">
                 <Link to={projectPath(project)} className="after:absolute after:inset-0">
