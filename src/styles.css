@@ -1,0 +1,125 @@
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/public-sans/latin-400.css";
+@import "@fontsource/public-sans/latin-500.css";
+@import "@fontsource/public-sans/latin-600.css";
+@import "lenis/dist/lenis.css";
+@import "tailwindcss";
+
+@theme {
+  /* 1366 = first desktop breakpoint, where the 1320 container sits with 23px margins */
+  --breakpoint-desk: 85.375rem;
+
+  --color-ink: #14201b;
+  --color-stone: #66706a;
+  --color-sun: #e3b23c;
+  /* Ipê yellow dark enough for small text on white and paper */
+  --color-bark: #7f5d0c;
+  --color-jungle: #12382b;
+  --color-night: #0d1f17;
+  --color-sage: #a9bdb3;
+  --color-paper: #f4f4f1;
+  --color-clay: #a5341f;
+
+  --font-display: "Space Grotesk", "Arial", sans-serif;
+  --font-sans: "Public Sans", "Arial", sans-serif;
+
+  --radius-tag: 14px;
+  --radius-item: 16px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-pill: 26px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; scroll-padding-top: 110px; }
+  body { overflow-x: clip; background: #fff; color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-jungle); outline-offset: 3px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-sun); }
+  input:-webkit-autofill, select:-webkit-autofill, textarea:-webkit-autofill { -webkit-text-fill-color: var(--color-ink); box-shadow: 0 0 0 100px #fff inset; }
+}
+
+/* Type scale from the design, fluid below the desktop layout. */
+@utility t-hero {
+  font: 500 clamp(2.25rem, 1rem + 6.2vw, 4.5rem) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+  /* Beside the project switcher from here on. */
+  @media (width >= 1024px) { font-size: clamp(3.75rem, -1rem + 7.6vw, 5.5rem); }
+}
+@utility t-cta { font: 500 clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem) / 1 var(--font-display); letter-spacing: -0.04em; }
+@utility t-h1 { font: 500 clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem) / 1.02 var(--font-display); letter-spacing: -0.04em; }
+@utility t-h2 { font: 500 clamp(2.125rem, 1.55rem + 2.4vw, 3.5rem) / 1.04 var(--font-display); letter-spacing: -0.03em; }
+@utility t-h3 { font: 500 clamp(1.875rem, 1.6rem + 1.1vw, 2.5rem) / 1.1 var(--font-display); letter-spacing: -0.03em; }
+@utility t-h4 { font: 500 clamp(1.5rem, 1.4rem + 0.4vw, 1.75rem) / 1.2 var(--font-display); letter-spacing: -0.02em; }
+@utility t-h5 { font: 500 22px / 29px var(--font-display); letter-spacing: -0.02em; }
+@utility t-lead { font-size: 18px; line-height: 27px; }
+@utility t-label { font-size: 16px; line-height: 22px; }
+@utility t-small { font-size: 14px; line-height: 20px; }
+
+/* Content container: 1320px from 1366 up, fluid padding below. */
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 768px) { padding-inline: 32px; }
+  @media (width >= 1024px) { padding-inline: 40px; }
+  @media (width >= 1366px) { padding-inline: 0; }
+}
+
+/* The same container over the hero card, which always keeps some air to its rounded edge.
+   --cut is the card's own margin, for content that already sits inside the card. */
+@utility wrap-hero {
+  width: min(1320px, 100% - 48px + var(--cut, 0px));
+  margin-inline: auto;
+  @media (width >= 768px) { width: min(1320px, 100% - 80px + var(--cut, 0px)); }
+  @media (width >= 1024px) { width: min(1320px, 100% - 88px + var(--cut, 0px)); }
+}
+
+/* 120px desktop rhythm, scaled down for tablet and mobile. */
+@utility section-y {
+  padding-block: 72px;
+  @media (width >= 768px) { padding-block: 96px; }
+  @media (width >= 1024px) { padding-block: 120px; }
+}
+
+/* First section of an inner page: clears the fixed header. */
+@utility page-top {
+  padding-top: 128px;
+  @media (width >= 1024px) { padding-top: 168px; }
+}
+
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease-out-soft);
+  &:hover, &[aria-current="page"] { background-size: 100% 1px; }
+}
+
+/* Links inside running text. */
+@utility prose-link {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  backdrop-filter: blur(24px);
+}
+
+/* Leaf shadow: slow, transform only. */
+@keyframes sway { from { transform: translate3d(0, 0, 0) rotate(-1.5deg); } to { transform: translate3d(-26px, 14px, 0) rotate(2deg); } }
+.sway { transform-origin: 100% 0; }
+html.fx .sway { animation: sway 16s ease-in-out infinite alternate; }
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

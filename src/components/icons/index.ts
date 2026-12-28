@@ -1,0 +1,17 @@
+export { ArrowLeftIcon } from "./ArrowLeft";
+export { ArrowRightIcon } from "./ArrowRight";
+export { ArrowUpRightIcon } from "./ArrowUpRight";
+export { CheckIcon } from "./Check";
+export { ChevronDownIcon } from "./ChevronDown";
+export { CloseIcon } from "./Close";
+export { InstagramIcon } from "./Instagram";
+export { LinkedinIcon } from "./Linkedin";
+export { MenuIcon } from "./Menu";
+export { MinusIcon } from "./Minus";
+export { PinterestIcon } from "./Pinterest";
+export { PlusIcon } from "./Plus";
+export { SeedlingIcon } from "./Seedling";
+export { SunIcon } from "./Sun";
+export { WhatsappIcon } from "./Whatsapp";
+export { WindIcon } from "./Wind";
+export type { IconProps } from "./Icon";

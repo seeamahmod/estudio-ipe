@@ -1,0 +1,225 @@
+import type { PhotoName } from "./photos";
+
+export type Block = { h: string } | { p: string } | { list: readonly string[] } | { note: string };
+export type Source = { label: string; url: string };
+export type Article = {
+  slug: string;
+  title: string;
+  topic: "Climate" | "Garden" | "Materials" | "Papers";
+  iso: string;
+  date: string;
+  minutes: number;
+  author: string;
+  photo: PhotoName;
+  alt: string;
+  lead: string;
+  body: readonly Block[];
+  sources?: readonly Source[];
+  next: { to: string; label: string };
+};
+
+export const articles: readonly Article[] = [
+  {
+    slug: "how-deep-is-a-deep-roof",
+    title: "How deep is a deep roof?",
+    topic: "Climate",
+    iso: "2026-11-18",
+    date: "18 November 2026",
+    minutes: 5,
+    author: "Rafael Souza",
+    photo: "palm-room",
+    alt: "Shadows of palm leaves on a pale wall beside a tall window",
+    lead: "A roof edge is a simple machine. It has one moving part, the sun, and you can work out what it does with a pencil.",
+    body: [
+      { p: "People ask us for a deep roof and then ask how deep that is. The honest answer has two numbers in it: how high the sun stands at your address, and how tall the wall is that you want to shade." },
+      { h: "Start with noon" },
+      { p: "In São Paulo the noon sun on 21 December stands almost straight above you. Any roof edge at all shades the wall below. On 21 June it stands in the north, about 43 degrees up, and looks right under the roof. In March and September it is in between, at about 66 degrees." },
+      { p: "Take a north wall of three metres and a roof that reaches 1.2 metres past it. In March the shade falls about 2.8 metres down the wall, nearly all of it. In June it falls about 1.1 metres, and the low sun warms the floor behind the glass. That is what we want: closed in summer, open in winter." },
+      { h: "Then look west" },
+      { p: "None of this helps on a west wall in the late afternoon. The sun is low, it comes in from the side, and no roof is deep enough. There we use screens, shutters or a tree." },
+      { h: "Three rules we use" },
+      { list: ["North side: roof first, then check June.", "East and west: screens or planting, because the sun is low.", "Further north in Brazil the noon sun can stand in the south for part of the year. Shade both sides."] },
+      { note: "Try your own numbers in our shade guide. It draws the noon shade for eight places in Brazil." },
+    ],
+    next: { to: "/shade-guide", label: "Open the shade guide" },
+  },
+  {
+    slug: "when-the-ipe-flowers",
+    title: "When the ipê flowers",
+    topic: "Garden",
+    iso: "2026-09-02",
+    date: "2 September 2026",
+    minutes: 4,
+    author: "Lívia Monteiro",
+    photo: "ipe-tree",
+    alt: "Yellow ipê in full flower above a concrete roof",
+    lead: "Every year, when the city is at its driest and dustiest, a bare tree turns yellow overnight. We named a studio after that habit.",
+    body: [
+      { p: "Ipê is a common name for several trees. The yellow ones in the streets and gardens of São Paulo mostly belong to the genus Handroanthus. One of the smaller kinds, Handroanthus chrysotrichus, usually grows to between four and ten metres and fits a normal garden." },
+      { h: "Flowers first, leaves later" },
+      { p: "The yellow ipê drops its leaves in the dry season and flowers on bare branches, usually between July and September. The exact week changes with the species, the place and the year. New leaves follow, in time for the summer sun." },
+      { p: "For an architect this is a gift. The tree gives shade when you need shade and steps aside when you want sun. We like it on the north side of a house, five metres or more from the wall." },
+      { h: "If you want to plant one" },
+      { list: ["Ask the nursery for the Latin name. Full sizes differ a lot.", "Plant at the start of the rains, in full sun.", "Leave open soil around the trunk.", "Do not sweep up the flowers on the first day."] },
+      { p: "And be patient. A young ipê may take some years before its first real show." },
+    ],
+    sources: [
+      { label: "Flora IPÊ, species sheet", url: "https://flora.ipe.org.br/sp/65?pdf=1" },
+      { label: "Embrapa, Espécies Arbóreas Brasileiras", url: "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140083/1/Especies-Arboreas-Brasileiras-vol-1-Ipe-Amarelo.pdf" },
+    ],
+    next: { to: "/projects/casa-ipe", label: "See the house built around one" },
+  },
+  {
+    slug: "the-block-from-recife",
+    title: "The block from Recife",
+    topic: "Materials",
+    iso: "2026-07-21",
+    date: "21 July 2026",
+    minutes: 5,
+    author: "Helena Prado",
+    photo: "cobogo-relief",
+    alt: "Close view of a white concrete screen with triangular openings",
+    lead: "The cobogó is a wall that lets the wind in and keeps the sun out. It has a birthplace, a date and three surnames.",
+    body: [
+      { p: "Cobogó sounds like an old word, but it is a made-up one. The hollow block was patented in Recife in 1929. Its name joins the first syllables of three surnames: Coimbra, Boeckmann and Góis." },
+      { h: "Why it works" },
+      { p: "A cobogó wall is deep for its size. Sun that comes in at an angle hits the inside of the block and stops there. Air does not care about angles and passes through. From inside you see out. From the street, by day, you see a pattern." },
+      { h: "How we use it" },
+      { list: ["On west fronts, in front of stairs, bathrooms and laundries.", "As a railing on balconies, where a child can look out but not climb. We check opening sizes and footholds for safety.", "Around kitchens in warm places, instead of a window that has to be closed at night."] },
+      { h: "What it does not do" },
+      { p: "It does not stop heavy rain that blows sideways, noise or mosquitoes. Behind a cobogó we plan a floor that may get wet and, for bedrooms, a second layer that closes." },
+      { note: "For Edifício Cobogó we cast one block and turned it four ways. The whole pattern of the building comes from a single mould." },
+    ],
+    sources: [{ label: "Folha de Pernambuco on the history of the cobogó", url: "https://www.folhape.com.br/colunistas/inspiracao-recife/quando-o-antigo-encontra-o-novo-no-coracao-do-recife/42294/" }],
+    next: { to: "/projects/edificio-cobogo", label: "Visit Edifício Cobogó" },
+  },
+  {
+    slug: "a-window-needs-a-partner",
+    title: "A window needs a partner",
+    topic: "Climate",
+    iso: "2026-05-12",
+    date: "12 May 2026",
+    minutes: 4,
+    author: "Caio Ferraz",
+    photo: "slats",
+    alt: "Timber louvres throwing striped light over a plant",
+    lead: "One window gives you a view. Two windows give you a breeze. Most stuffy bedrooms have a very nice view.",
+    body: [
+      { p: "Air only comes in if other air can leave. That is all there is to cross ventilation. Yet many new flats have rooms with a single opening, and then a machine to make up for it." },
+      { h: "Where to put the second one" },
+      { p: "The best partner is on the opposite wall. The next best is around the corner. If neither is possible, an opening above the door helps, as long as the room across the hall has a window too." },
+      { h: "Make the way out larger" },
+      { p: "Place the entrance low, on the side the wind comes from, and the exit high. Warm air rises, so it will find the high opening even on a still day. A generous exit helps the air along." },
+      { h: "Test it tonight" },
+      { list: ["Hang a strip of tissue paper in the doorway.", "Open one window and look at it.", "Open a second window on another side and look again.", "Now close the bathroom door, and see what that changes."] },
+      { p: "If the paper lies flat, call us. If it dances, you do not need us for that." },
+    ],
+    next: { to: "/services/interiors", label: "How we open up flats" },
+  },
+  {
+    slug: "letters-on-the-drawings",
+    title: "RRT, ART, CAU: the letters on the drawings",
+    topic: "Papers",
+    iso: "2026-04-08",
+    date: "8 April 2026",
+    minutes: 6,
+    author: "Otávio Brandão",
+    photo: "model-regulation",
+    alt: "Small white house model on a stack of printed regulations with a scale ruler",
+    lead: "Clients nod politely when we say RRT. Here is what the letters mean, in plain words, so you know what to ask for.",
+    body: [
+      { h: "CAU" },
+      { p: "The Conselho de Arquitetura e Urbanismo is the council that registers architects in Brazil. CAU/BR is the national body, and each state has its own council. You can look up on its website whether an architect is registered." },
+      { h: "RRT" },
+      { p: "The Registro de Responsabilidade Técnica records which architect answers for a design or for works on site. It exists by federal law, number 12.378 of 2010, and the architect pays a small fee for each one. Design and site supervision are separate activities, so ask which of them your RRT covers." },
+      { h: "ART" },
+      { p: "The Anotação de Responsabilidade Técnica is the engineers' version, registered with their council, the CREA. Your structural engineer signs one." },
+      { h: "The fee table" },
+      { p: "CAU/BR also publishes a table of fees. It is a reference. It helps you understand how a design is priced, by share of building cost or by hours, but it is not a fixed tariff. Two serious offers can differ. Compare what they include." },
+      { h: "Ask these four questions" },
+      { list: ["Who is the architect in charge, and is the registration active?", "Which RRT will I receive, and when?", "Who signs for the structure?", "What is not included in this fee?"] },
+      { note: "This is general information from December 2026, not legal advice. Fees and rules change, so check the council's own website." },
+    ],
+    sources: [{ label: "CAU/BR, official website", url: "https://caubr.gov.br" }],
+    next: { to: "/faq", label: "More questions answered" },
+  },
+  {
+    slug: "before-you-cut-that-tree",
+    title: "Before you cut that tree",
+    topic: "Papers",
+    iso: "2026-03-10",
+    date: "10 March 2026",
+    minutes: 5,
+    author: "Lívia Monteiro",
+    photo: "garden-path",
+    alt: "Path through a lawn between palms and broad-leaved plants",
+    lead: "The tree stands where the garage should go. Before you call someone with a saw, make coffee and read this.",
+    body: [
+      { p: "In the city of São Paulo you need permission to cut or move a tree, also on your own land. When the reason is a building project, the work can only happen after the city's environment office has approved a compensation plan and you have signed a Termo de Compromisso Ambiental." },
+      { h: "Compensation is real planting" },
+      { p: "The city looks at how many trees stood on the plot before and how many will stand there after. Expect to plant, and expect the plan to say what and where. An agronomist, biologist or forest engineer normally prepares the survey." },
+      { h: "By the coast and in the hills" },
+      { p: "Native vegetation of the Atlantic Forest has a federal law of its own, number 11.428 of 2006. Depending on the type and age of the forest, clearing it may be forbidden or may need permission from the state or city. Find out before you buy the plot, not after." },
+      { h: "The cheaper way" },
+      { p: "Move the house. We mean it. On most plots a shift of two metres and a bent wall save the tree, the paperwork and the shade that would have taken twenty years to grow back." },
+      { note: "General information from December 2026. Rules differ from city to city, so ask your own council before you plan." },
+    ],
+    sources: [
+      { label: "City of São Paulo, questions about trees and building works", url: "https://prefeitura.sp.gov.br/web/meio_ambiente/w/perguntas-frequentes-cla-/-dcra-/-gtmapp" },
+      { label: "Federal law 11.428/2006", url: "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/Lei/L11428.htm" },
+    ],
+    next: { to: "/services/gardens", label: "Gardens and courtyards" },
+  },
+  {
+    slug: "a-house-in-the-rain",
+    title: "What a house does in the rain",
+    topic: "Climate",
+    iso: "2026-01-27",
+    date: "27 January 2026",
+    minutes: 4,
+    author: "Otávio Brandão",
+    photo: "rain-leaf",
+    alt: "Drop of rain at the tip of a green leaf",
+    lead: "In January the sky over São Paulo opens around four in the afternoon. A good house enjoys it.",
+    body: [
+      { p: "Summer rain is short, heavy and warm. The usual reaction is to run around and close windows. Then the rooms get stuffy within minutes. A roof that reaches far enough lets you leave everything open and listen." },
+      { h: "Follow one drop" },
+      { p: "We draw the way of a raindrop on every project. Roof, gutter, pipe, planted bed, tank, street. If the line stops somewhere, that is where the damp patch will be." },
+      { h: "Things we have learned" },
+      { list: ["Gutters are never too large.", "Put the downpipe where you can see it. Hidden pipes leak in secret.", "Let the ground drink: gravel, planting, open joints.", "Give every terrace a slope you can feel but not see.", "Clean the leaves in November, before the big storms."] },
+      { h: "Keep some of it" },
+      { p: "A tank under the terrace waters the garden through the dry months. Rainwater for toilets and washing floors needs its own pipes, with a clear label, so nobody drinks it by mistake." },
+    ],
+    next: { to: "/projects/casa-da-encosta", label: "A house in a very rainy place" },
+  },
+  {
+    slug: "what-the-standards-say-about-heat",
+    title: "What the standards say about heat",
+    topic: "Papers",
+    iso: "2025-11-19",
+    date: "19 November 2025",
+    minutes: 5,
+    author: "Aline Batista",
+    photo: "plan-sunlight",
+    alt: "Floor plan and compass on a table in striped sunlight",
+    lead: "Brazil has standards for how a home should cope with its climate. Two numbers come up again and again: 15220 and 15575.",
+    body: [
+      { h: "NBR 15220: which climate are you in?" },
+      { p: "This standard deals with the thermal performance of buildings. Its third part divides Brazil into bioclimatic zones, so that a house in the south and a house on the Amazon are not judged by the same recipe. The zones were revised in 2024. Older books and websites may still show the earlier map with eight zones." },
+      { h: "NBR 15575: how should a home perform?" },
+      { p: "This one sets minimum performance for homes: structure, sound, water, light, durability and also heat. A designer has to show that rooms people live in stay within limits, by a simpler calculation or by computer simulation." },
+      { h: "What they do not say" },
+      { p: "A standard tells you the least a home must do. It does not tell you to plant a tree on the west side or to make the veranda deep enough for a table. For that you need somebody who has sat on one." },
+      { list: ["Ask your designer which zone your plot is in.", "Ask how the bedrooms were checked for heat.", "Ask to see the result, not only the software."] },
+      { note: "General information from December 2026. The standards are published and sold by ABNT, and the current text is the one that counts." },
+    ],
+    sources: [
+      { label: "LabEEE, UFSC: thermal section of NBR 15575", url: "https://labeee.ufsc.br/sites/default/files/projetos/normalizacao/Emenda_NBR15575-1_Secao11.pdf" },
+      { label: "LabEEE, UFSC: draft of the revised climate zones", url: "https://labeee.ufsc.br/sites/default/files/documents/zoneamento_projeto.pdf" },
+    ],
+    next: { to: "/method", label: "How we work with climate" },
+  },
+];
+
+export const articlePath = (a: Article) => `/journal/${a.slug}`;
+export const articleBySlug = (slug?: string) => articles.find((a) => a.slug === slug);
