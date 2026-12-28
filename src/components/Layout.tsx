@@ -31,7 +31,7 @@ export function Layout() {
 
   return (
     <div ref={root}>
-      <a href="#main" className="fixed top-3 left-3 z-50 -translate-y-24 rounded-pill bg-sun px-5 py-3 font-semibold text-ink focus:translate-y-0">
+      <a href="#main" className="fixed top-3 left-3 z-50 -translate-y-24 rounded-pill bg-sun px-5 py-3 font-semibold text-ink opacity-0 focus:translate-y-0 focus:opacity-100">
         Skip to content
       </a>
       <Header />

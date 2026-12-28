@@ -67,6 +67,7 @@ export function Projects() {
             <div
               key={a.slug}
               inert={i !== pair}
+              aria-hidden={i !== pair}
               className={`col-start-1 row-start-1 flex flex-col gap-10 transition-[opacity,transform,visibility] duration-700 ease-out-soft lg:gap-16 ${i === pair ? "" : "invisible translate-y-4 opacity-0"}`}
             >
               <Row project={a} withPhoto={opened.includes(i)} />

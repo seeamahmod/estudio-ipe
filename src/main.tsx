@@ -19,5 +19,7 @@ const app = (
 );
 
 // Built pages arrive with their HTML already rendered; the dev server starts empty.
-if (root.firstElementChild) hydrateRoot(root, app);
+// The 404 file is served for many addresses, so it is drawn again for the real one.
+const missing = document.querySelector('meta[name="robots"][content="noindex"]');
+if (root.firstElementChild && !missing) hydrateRoot(root, app);
 else createRoot(root).render(app);

@@ -23,4 +23,6 @@ export const focus: Partial<Record<PhotoName, string>> = {
   "team-bruno": "50% 8%",
   mariana: "50% 0%",
   partners: "50% 20%",
+  praca: "67% 50%",
+  "hero-praca": "67% 50%",
 };

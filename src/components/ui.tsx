@@ -56,8 +56,8 @@ export const SectionHead = ({ label, title, children, width = "max-w-[700px]" }:
 export const Checklist = ({ items, className = "gap-[18px]" }: { items: readonly string[]; className?: string }) => (
   <ul className={`flex flex-col ${className}`}>
     {items.map((item) => (
-      <li key={item} className="t-label flex gap-2.5">
-        <span className="-my-px grid size-6 shrink-0 place-items-center rounded-full bg-sun text-ink">
+      <li key={item} className="flex gap-2.5 leading-6">
+        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sun text-ink">
           <CheckIcon size={12} strokeWidth={2.2} />
         </span>
         {item}

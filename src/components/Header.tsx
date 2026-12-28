@@ -88,7 +88,7 @@ export function Header() {
         <div className={`${home ? "wrap-hero" : "wrap"} grid grid-cols-[1fr_auto] items-center transition-[padding] duration-500 ease-out-soft lg:grid-cols-[1fr_auto_1fr] ${raised ? "py-3" : home ? "py-7 lg:py-11" : "py-4 lg:py-7"}`}>
           <Logo className="justify-self-start" />
           <NavPill over={over} />
-          <ButtonLink to="/start" tone="sun" className="hidden justify-self-end lg:inline-flex">
+          <ButtonLink to="/start" tone="sun" className="justify-self-end max-lg:hidden">
             Start a project
           </ButtonLink>
           <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="grid size-12 place-items-center rounded-full bg-sun text-ink lg:hidden">

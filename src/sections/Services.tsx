@@ -49,6 +49,7 @@ export function Services() {
               id={`panel-${s.slug}`}
               aria-labelledby={`tab-${s.slug}`}
               inert={i !== open}
+              aria-hidden={i !== open}
               className={`col-start-1 row-start-1 grid items-center gap-8 rounded-panel bg-paper p-4 transition-opacity duration-500 md:p-6 lg:grid-cols-[minmax(0,552fr)_minmax(0,640fr)] lg:gap-12 lg:pl-10 desk:pl-14 ${i === open ? "" : "pointer-events-none opacity-0"}`}
             >
               <div className={`flex flex-col items-start gap-6 max-lg:px-2 max-lg:pb-2 max-lg:order-2 ${i === open ? "animate-[panel-in_.6s_var(--ease-out-soft)]" : ""}`}>

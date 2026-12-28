@@ -48,7 +48,7 @@ function HeroStage({ active }: { active: number }) {
     };
   }, []);
 
-  const photo = (index: number, priority: boolean) => <Photo key={featured[index].slug} name={featured[index].hero!} alt={featured[index].alt} sizes="(width >= 768px) max(100vw, 164vh), 165vh" priority={priority} />;
+  const photo = (index: number, priority: boolean) => <Photo key={featured[index].slug} name={featured[index].hero!} small={featured[index].photo} alt={featured[index].alt} sizes="(width >= 768px) max(100vw, 164vh), 165vh" priority={priority} />;
   return (
     <div ref={stage} className="absolute inset-0">
       {photo(shown, shown === 0)}
@@ -56,9 +56,12 @@ function HeroStage({ active }: { active: number }) {
         {moving && photo(active, true)}
       </div>
       <div ref={screen} aria-hidden="true" className="pointer-events-none absolute inset-0" />
-      {/* Bottom and top shade as in the design, plus a soft one behind the small label and the menu. */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_12%,rgb(13_31_23/0.5)_38%)] lg:hidden" />
+      {/* Bottom and top shade as in the design, plus soft ones behind the menu and the switcher. */}
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(13_31_23/0.7),transparent_50%,rgb(13_31_23/0.7))]" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(70%_60%_at_12%_62%,rgb(13_31_23/0.62),transparent),radial-gradient(46%_26%_at_60%_0%,rgb(13_31_23/0.45),transparent)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(46%_26%_at_60%_0%,rgb(13_31_23/0.4),transparent),radial-gradient(34%_56%_at_86%_72%,rgb(13_31_23/0.66),transparent)]" />
+      {/* The other three photos are brighter behind the headline. */}
+      <div aria-hidden="true" className={`absolute inset-0 bg-[linear-gradient(90deg,rgb(13_31_23/0.58)_30%,transparent_72%)] transition-opacity duration-1000 ${active ? "" : "opacity-0"}`} />
     </div>
   );
 }
@@ -78,14 +81,14 @@ function Switcher({ active, onChange }: Props) {
             e.preventDefault();
             onChange(i);
           }}
-          className={`group flex items-center gap-3.5 rounded-tag p-1.5 transition-colors duration-300 lg:p-2 ${on ? "border border-sun bg-white/18" : "hover:bg-white/10 max-lg:border max-lg:border-transparent"}`}
+          className={`group flex items-center gap-3.5 rounded-tag p-1.5 transition-colors duration-300 lg:p-2 ${on ? "border border-sun bg-white/12" : "hover:bg-white/10 max-lg:border max-lg:border-transparent"}`}
         >
           <span className="relative block h-13 w-full shrink-0 overflow-hidden rounded-[10px] lg:w-18">
             <Photo name={p.photo} alt="" sizes="(width >= 1024px) 80px, 25vw" priority={i === 0} />
           </span>
           <span className="grow max-lg:sr-only">
             <span className="block leading-[21px] font-semibold">{p.name}</span>
-            <span className="t-small mt-0.5 block text-white/75">{p.short}</span>
+            <span className="t-small mt-0.5 block text-white/90">{p.short}</span>
           </span>
           {on && <ArrowUpRightIcon size={16} className="mr-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-lg:hidden" />}
         </Link>
@@ -117,11 +120,13 @@ export const Hero = ({ active, onChange }: Props) => (
   <section data-section="01" className="on-dark bg-white p-2 text-white md:p-4">
     <div className="relative flex min-h-[clamp(640px,100svh-16px,860px)] flex-col justify-end overflow-hidden rounded-panel bg-night pt-28 pb-6 [--cut:16px] md:min-h-[clamp(700px,100svh-32px,860px)] md:pb-11 md:[--cut:32px] min-[1600px]:min-h-[clamp(860px,100svh-32px,1200px)]">
       <HeroStage active={active} />
-      <div className="wrap-hero relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end lg:gap-10">
+      <div className="wrap-hero relative isolate flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end lg:gap-10">
         <div className="flex max-w-[760px] flex-col items-start gap-5 md:gap-7">
-          <Eyebrow tone="text-white">Arquitetura · São Paulo · since 2009</Eyebrow>
+          <Eyebrow tone="text-white" className="relative before:absolute before:-inset-x-8 before:-inset-y-3.5 before:-z-10 before:rounded-full before:bg-night/95 before:blur-xl">
+            Arquitetura · São Paulo · since 2009
+          </Eyebrow>
           <h1 className="t-hero">Modern Brazilian homes, shaped by sun and shade</h1>
-          <p className="t-lead max-w-[520px] text-white/88">We design houses, housing and public spaces that stay cool without machines, from São Paulo to the Bahia coast.</p>
+          <p className="t-lead max-w-[520px] text-white/92">We design houses, housing and public spaces that stay cool without machines, from São Paulo to the Bahia coast.</p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink to="/projects" tone="sun">
               View our projects

@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 export const Footer = () => (
   <footer data-section="10" className="border-t border-ink/10 bg-white py-16 lg:py-20">
     <div className="wrap flex flex-col gap-12 lg:gap-16">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[424fr_275fr_275fr_275fr]">
+      <div className="grid grid-cols-[2fr_3fr] gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[424fr_275fr_275fr_275fr]">
         <div className="col-span-2 flex flex-col items-start gap-4 md:col-span-3 lg:col-span-1">
           <Logo />
           <p className="text-stone">{contact.address}</p>
